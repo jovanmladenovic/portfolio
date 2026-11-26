@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FITSEE &amp; Luméa — Interaction Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Gloock&display=swap" rel="stylesheet">
+<style>
+  :root{ --blue:#0499ff; --ink:#14171b; --body:#434b57; --muted:#77818f; --line:#d3dae3; }
+  *{box-sizing:border-box;}
+  html,body{ margin:0; padding:0; width:100%; height:100%; background:#0b0e12; overflow:hidden; font-family:'DM Sans',sans-serif; }
+  p,h1,h2{ margin:0; }
+  .viewport{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  .stage{ position:relative; width:1920px; height:1080px; flex-shrink:0; transform-origin:center center; background:#f1f4f8; box-shadow:0 40px 120px rgba(0,0,0,.5); cursor:pointer; }
+  .slide{ position:absolute; inset:0; opacity:0; visibility:hidden; z-index:1; overflow:hidden; background:#f1f4f8; transition:opacity .7s cubic-bezier(.4,0,.2,1), visibility .7s; }
+  .slide.active{ opacity:1; visibility:visible; }
+
+  [data-reveal]{ opacity:0; transform:translateY(28px); }
+  [data-reveal].reveal-in{ animation:revealUp .7s cubic-bezier(.16,1,.3,1) forwards; animation-delay:var(--d,0s); }
+  @keyframes revealUp{ to{ opacity:1; transform:translateY(0); } }
+
+  .eyebrow{ font-family:'DM Mono',monospace; color:var(--blue); font-size:24px; letter-spacing:2.88px; text-transform:uppercase; }
+  .accent-line{ background:var(--blue); height:2px; width:120px; }
+  h1,h2{ font-family:'Gloock',serif; font-weight:400; color:var(--ink); }
+  .desc{ font-weight:300; font-size:34px; line-height:1.45; color:var(--body); }
+
+  .cover{ display:flex; flex-direction:column; justify-content:center; gap:44px; padding:0 192px; }
+  .cover h1{ font-size:132px; line-height:1; letter-spacing:-2px; max-width:1300px; }
+  .cover .desc{ max-width:900px; }
+  .cover .name{ position:absolute; left:192px; bottom:96px; font-family:'DM Mono',monospace; color:var(--blue); font-size:26px; }
+
+  .cover .portrait{ position:absolute; right:160px; top:120px; width:340px; height:340px; }
+  .cover .portrait .ring{ position:absolute; left:-15px; top:-15px; width:370px; height:370px; }
+  .cover .portrait .photo{ position:absolute; inset:0; width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:50% 0; }
+
+  .text-col{ position:absolute; left:160px; top:100px; bottom:90px; width:700px; display:flex; flex-direction:column; }
+  .text-col .middle{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:36px; }
+  .text-col h2{ font-size:84px; line-height:1.04; letter-spacing:-1.68px; }
+  .foot{ display:flex; justify-content:space-between; border-top:1px solid var(--line); padding-top:34px; font-family:'DM Mono',monospace; font-size:24px; color:var(--blue); }
+
+  .media{ position:absolute; left:940px; top:0; right:0; bottom:0; background:#dce4ee; display:flex; align-items:center; justify-content:center; }
+  .media video{ display:block; height:920px; width:auto; max-width:900px; background:#000; border-radius:16px; box-shadow:0 24px 60px rgba(20,23,27,.22); cursor:auto; }
+  .media .proto{ width:540px; height:960px; border-radius:16px; overflow:hidden; background:#000; box-shadow:0 24px 60px rgba(20,23,27,.22); cursor:auto; }
+  .media iframe{ display:block; width:100%; height:100%; border:0; }
+  .open-link{ align-self:flex-start; font-family:'DM Mono',monospace; font-size:24px; color:var(--blue); }
+
+  .hud{ position:fixed; left:50%; transform:translateX(-50%); bottom:12px; z-index:60; display:flex; align-items:center; gap:18px; padding:8px 16px; border-radius:999px; background:rgba(11,14,18,.7); white-space:nowrap;font-family:'DM Mono',monospace; color:rgba(255,255,255,.7); font-size:14px; pointer-events:none; }
+  .hud .dots{ display:flex; gap:8px; }
+  .hud .dots span{ width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.3); transition:background .3s, transform .3s; }
+  .hud .dots span.on{ background:var(--blue); transform:scale(1.3); }
+  .arrow-btn{ position:fixed; top:50%; transform:translateY(-50%); z-index:60; width:52px; height:52px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(20,23,27,.45); backdrop-filter:blur(6px); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:.7; transition:background .2s, opacity .2s; }
+  .arrow-btn:hover{ background:rgba(20,23,27,.75); opacity:1; }
+  .arrow-btn.disabled{ opacity:.15; pointer-events:none; }
+  .arrow-btn.prev{ left:16px; }
+  .arrow-btn.next{ right:16px; }
+  .arrow-btn svg{ width:20px; height:20px; }
+</style>
+</head>
+<body>
+
+<div class="viewport">
+  <div class="stage" id="stage">
+    <section class="slide cover active">
+      <div class="accent-line" data-reveal style="--d:.05s"></div>
+      <h1 data-reveal style="--d:.12s">FITSEE &amp; Luméa: Interaction Showcase</h1>
+      <p class="desc" data-reveal style="--d:.22s">Gesture-controlled mirror interfaces and mobile design</p>
+      <div class="portrait" data-reveal style="--d:.15s">
+        <img class="ring" src="/showcase-deck/showcase-deck-assets/ellipse-bg.svg" alt="">
+        <img class="photo" src="/showcase-deck/showcase-deck-assets/jovanm.jpg" alt="Jovan Mladenović">
+      </div>
+      <p class="name" data-reveal style="--d:.35s">Jovan Mladenović</p>
+    </section>
+  </div>
+</div>
+
+<button class="arrow-btn prev" id="btnPrev" aria-label="Previous slide">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<button class="arrow-btn next" id="btnNext" aria-label="Next slide">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</button>
+
+<div class="hud"><span id="count"></span><span class="dots" id="dots"></span></div>
+
+<script>
+  const ASSETS = '/showcase-deck/showcase-deck-assets/';
+  const UI = 'UI design & interaction', MIRROR = 'The mirror in action', ONBOARD = 'Onboarding & plans';
+
+  // [section, title, description, file, width, height]
+  const VIDEOS = [
+    ['Mobile', 'The Workout App', 'From login to weekly plan, guided workout and completion.', '06-workout-app.mp4', 499, 1080],
+    [MIRROR, 'Swipe to Choose', 'Picking a colour theme with a hand swipe, no touch needed.', '03-mirror-swipe.mp4', 864, 1080],
+    [MIRROR, 'Your Hand Is the Cursor', 'Selecting dashboard widgets by pointing, clicking and scrolling in mid-air.', '04-mirror-cursor.mp4', 864, 1080],
+    [MIRROR, 'A Dashboard You Can Move', 'Confirming with a thumbs-up, then rearranging widgets by hand.', '05-mirror-dashboard.mp4', 864, 1080],
+    [UI, 'Make It Yours', 'Choosing the widgets and apps that make up the dashboard.', '01-customization-dashboard.mp4', 606, 1080],
+    [UI, 'Why Is It Hard to Work Out?', 'A short questionnaire that turns a mindset into a small first goal.', '02-dashboard-questionnaire.mp4', 606, 1080],
+    [ONBOARD, 'Welcome & Body Capture', 'A guided start: one snapshot, with visual instructions.', '07-welcome-body-capture.mp4', 1172, 2082],
+    [ONBOARD, 'Answering With Gestures', 'Live camera test of hand shapes used to answer questions.', '08-gesture-answers.mp4', 635, 1080],
+    [ONBOARD, 'See Your Future Self', 'Suggested plans, then a body preview of the chosen one.', '09-future-self.mp4', 607, 1080],
+    [ONBOARD, 'Plan Breakdown', 'A 12-week plan, week by week, for workout and diet.', '10-plan-breakdown.mp4', 607, 1080],
+    ['Luméa', 'A Gentle Check-In', '“What would you need right now?”, answered with one, two or three fingers.', '11-lumea-check-in.mp4', 1038, 1842],
+  ];
+
+  const PROTO_QUERY = 'node-id=3062-15837&starting-point-node-id=3062%3A15837&page-id=1509%3A26351&scaling=scale-down&content-scaling=fixed';
+  const PROTO_PATH = 'proto/TqfLSIu0RfzPaSSGfHNa9d/LUMEA?' + PROTO_QUERY;
+  const PROTO_EMBED = 'https://embed.figma.com/' + PROTO_PATH + '&embed-host=share&show-proto-sidebar=0&footer=false';
+  const PROTO_OPEN = 'https://www.figma.com/' + PROTO_PATH;
+
+  const stage = document.getElementById('stage');
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const two = n => String(n).padStart(2, '0');
+
+  function addSlide(section, title, desc, extra, media){
+    const num = two(stage.children.length + 1);
+    stage.insertAdjacentHTML('beforeend', `
+      <section class="slide">
+        <div class="text-col">
+          <p class="eyebrow" data-reveal style="--d:.02s">${esc(section)}</p>
+          <div class="middle">
+            <div class="accent-line" data-reveal style="--d:.08s"></div>
+            <h2 data-reveal style="--d:.12s">${esc(title)}</h2>
+            <p class="desc" data-reveal style="--d:.22s">${esc(desc)}</p>
+            ${extra}
+          </div>
+          <div class="foot"><span>Jovan Mladenović</span><span>${num}</span></div>
+        </div>
+        <div class="media">${media}</div>
+      </section>`);
+  }
+
+  VIDEOS.forEach(([section, title, desc, file, w, h]) => {
+    addSlide(section, title, desc, '',
+      `<video data-src="${ASSETS + file}" style="aspect-ratio:${w}/${h}" controls muted loop playsinline preload="none"></video>`);
+  });
+  addSlide('Luméa', 'Try the Prototype', 'Follow or click through the animated Luméa prototype.',
+    `<a class="open-link" href="${PROTO_OPEN.replace(/&/g, '&amp;')}" target="_blank" rel="noopener" data-reveal style="--d:.3s">Open in Figma ↗</a>`,
+    `<div class="proto" data-src="${PROTO_EMBED.replace(/&/g, '&amp;')}"></div>`);
+
+  const slides = Array.from(stage.children);
+  const total = slides.length;
+  const dotsWrap = document.getElementById('dots');
+  slides.forEach(() => dotsWrap.appendChild(document.createElement('span')));
+  const countEl = document.getElementById('count');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  let current = 0;
+
+  function enter(slide){
+    const els = slide.querySelectorAll('[data-reveal]');
+    els.forEach(el => el.classList.remove('reveal-in'));
+    void slide.offsetWidth;
+    els.forEach(el => el.classList.add('reveal-in'));
+
+    const video = slide.querySelector('video');
+    if (video){
+      if (!video.src) video.src = video.dataset.src;
+      video.muted = true;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+    const proto = slide.querySelector('.proto');
+    if (proto && !proto.firstChild){
+      const frame = document.createElement('iframe');
+      frame.src = proto.dataset.src;
+      frame.title = 'Luméa Figma prototype';
+      frame.allowFullscreen = true;
+      proto.appendChild(frame);
+    }
+  }
+
+  function leave(slide){
+    const video = slide.querySelector('video');
+    if (video) video.pause();
+    // removing the iframe restarts the prototype on the next visit
+    const proto = slide.querySelector('.proto');
+    if (proto) proto.replaceChildren();
+  }
+
+  function updateUI(){
+    countEl.textContent = two(current + 1) + ' / ' + two(total);
+    Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('on', i === current));
+    btnPrev.classList.toggle('disabled', current === 0);
+    btnNext.classList.toggle('disabled', current === total - 1);
+  }
+
+  function goTo(index){
+    if (index < 0 || index >= total || index === current) return;
+    const prev = slides[current], next = slides[index];
+    current = index;
+    prev.classList.remove('active');
+    next.classList.add('active');
+    leave(prev);
+    enter(next);
+    updateUI();
+  }
+
+  stage.addEventListener('click', (e) => {
+    if (e.target.closest('video, .proto, a')) return;
+    const rect = stage.getBoundingClientRect();
+    goTo(e.clientX - rect.left < rect.width / 2 ? current - 1 : current + 1);
+  });
+  btnPrev.addEventListener('click', () => { btnPrev.blur(); goTo(current - 1); });
+  btnNext.addEventListener('click', () => { btnNext.blur(); goTo(current + 1); });
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); goTo(current + 1); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); goTo(current - 1); }
+  });
+
+  function scaleStage(){
+    stage.style.transform = 'scale(' + Math.min(window.innerWidth / 1920, window.innerHeight / 1080) + ')';
+  }
+  window.addEventListener('resize', scaleStage);
+  scaleStage();
+  updateUI();
+  enter(slides[0]);
+</script>
+</body>
+</html>
