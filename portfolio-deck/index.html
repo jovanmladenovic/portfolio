@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jovan Mladenović — Portfolio Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Gloock&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0499ff;
+    --ink:#14171b;
+    --body:#434b57;
+    --muted:#77818f;
+    --line:#d3dae3;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0; padding:0; width:100%; height:100%;
+    background:#0b0e12;
+    overflow:hidden;
+    font-family:'DM Sans',sans-serif;
+  }
+  .viewport{
+    position:fixed; inset:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .stage{
+    position:relative;
+    width:1920px; height:1080px;
+    flex-shrink:0;
+    transform-origin:center center;
+    background:#000;
+    box-shadow:0 40px 120px rgba(0,0,0,.5);
+  }
+  .slide{
+    position:absolute; inset:0;
+    width:1920px; height:1080px;
+    opacity:0; visibility:hidden;
+    z-index:1;
+    transition:opacity .7s cubic-bezier(.4,0,.2,1);
+    overflow:hidden;
+  }
+  .slide.active{
+    opacity:1; visibility:visible;
+  }
+
+  /* ---------- reveal-on-enter motion ---------- */
+  [data-reveal]{
+    opacity:0;
+    transform:translateY(28px);
+  }
+  [data-reveal].reveal-in{
+    animation:revealUp .7s cubic-bezier(.16,1,.3,1) forwards;
+    animation-delay:var(--d,0s);
+  }
+  [data-reveal="scale"]{
+    transform:translateY(0) scale(.92);
+  }
+  [data-reveal="scale"].reveal-in{
+    animation:revealScale .8s cubic-bezier(.16,1,.3,1) forwards;
+    animation-delay:var(--d,0s);
+  }
+  [data-reveal="line-x"]{
+    opacity:1;
+    transform:scaleX(0);
+    transform-origin:left center;
+  }
+  [data-reveal="line-x"].reveal-in{
+    animation:revealLineX .9s cubic-bezier(.16,1,.3,1) forwards;
+    animation-delay:var(--d,0s);
+  }
+  [data-reveal="line-y"]{
+    opacity:1;
+    transform:scaleY(0);
+    transform-origin:top center;
+  }
+  [data-reveal="line-y"].reveal-in{
+    animation:revealLineY .9s cubic-bezier(.16,1,.3,1) forwards;
+    animation-delay:var(--d,0s);
+  }
+  @keyframes revealUp{
+    from{opacity:0; transform:translateY(28px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes revealScale{
+    from{opacity:0; transform:scale(.92);}
+    to{opacity:1; transform:scale(1);}
+  }
+  @keyframes revealLineX{
+    from{transform:scaleX(0);}
+    to{transform:scaleX(1);}
+  }
+  @keyframes revealLineY{
+    from{transform:scaleY(0);}
+    to{transform:scaleY(1);}
+  }
+
+  p{margin:0;}
+
+  .mono{font-family:'DM Mono',monospace;}
+  .eyebrow{
+    font-family:'DM Mono',monospace;
+    color:var(--blue);
+    font-size:24px;
+    letter-spacing:2.88px;
+    text-transform:uppercase;
+  }
+  .rule{ background:var(--line); height:1px; width:100%; }
+
+  /* ================= SLIDE 1 — Title ================= */
+  #s1{ background:#f1f4f8; }
+  #s1 .content-row{
+    position:absolute; left:192px; top:192px; width:1536px;
+    display:flex; align-items:center; gap:8px;
+  }
+  #s1 .content-col{
+    flex:1; display:flex; flex-direction:column; gap:44px;
+    height:680px; justify-content:center;
+  }
+  #s1 .accent-line{ background:var(--blue); height:2px; width:120px; }
+  #s1 .name-block{ display:flex; flex-direction:column; gap:18px; width:768px; }
+  #s1 h1{
+    font-family:'Gloock',serif; font-weight:400;
+    font-size:132px; line-height:.95; color:var(--ink); margin:0;
+  }
+  #s1 .role{
+    font-family:'DM Sans',sans-serif; font-weight:500;
+    font-size:30px; letter-spacing:2.4px; text-transform:uppercase; color:var(--ink);
+  }
+  #s1 .desc{
+    font-weight:300; font-size:34px; line-height:1.45; color:var(--body); width:768px;
+  }
+  #s1 .portrait-wrap{ position:relative; width:586px; height:586px; flex-shrink:0; }
+  #s1 .portrait-bg{ position:absolute; left:-25px; top:-25px; width:636px; height:636px; }
+  #s1 .portrait-bg img{ width:100%; height:100%; display:block; }
+  #s1 .portrait{ position:absolute; left:0; top:0; width:586px; height:586px; border-radius:50%; overflow:hidden; }
+  #s1 .portrait img{ width:100%; height:100%; object-fit:cover; display:block; }
+  #s1 .footer{
+    position:absolute; left:200px; top:880px; width:1520px; height:112px;
+    display:flex; align-items:flex-end;
+  }
+  #s1 .footer p{
+    font-family:'DM Mono',monospace; color:var(--blue); font-size:26px; letter-spacing:1.04px;
+  }
+
+  /* ================= Shared "Outer" content frame ================= */
+  .outer{
+    position:absolute; inset:0; width:1920px; height:1080px;
+    display:flex; flex-direction:column;
+    padding:100px 160px 90px;
+    gap:56px;
+  }
+  .header-block{ display:flex; flex-direction:column; gap:24px; }
+  .header-block h2{
+    font-family:'Gloock',serif; font-weight:400; font-size:76px;
+    line-height:1.04; letter-spacing:-1.52px; color:var(--ink); margin:0;
+  }
+  .footer-wrap{ display:flex; flex-direction:column; gap:34px; }
+  .footer-row{ display:flex; align-items:flex-end; justify-content:space-between; }
+  .footer-row .caption{ font-weight:300; font-size:27px; line-height:1.45; color:var(--body); width:1400px; }
+  .footer-row .num{ font-family:'DM Mono',monospace; color:var(--blue); font-size:24px; }
+
+  /* ================= SLIDE 2 — Cards: Background ================= */
+  #s2{ background:#dce4ee; }
+  #s2 .cards-wrap{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:32px; }
+  #s2 .gradient-line{
+    height:3px; width:100%; position:relative;
+    background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.8) 8%, rgba(255,255,255,.8) 50%, rgba(255,255,255,.8) 91.8%, rgba(255,255,255,0) 100%);
+  }
+  #s2 .gradient-line .dot{
+    position:absolute; top:50%; width:12px; height:12px; border-radius:50%;
+    background:#fff; transform:translate(-50%,-50%);
+    box-shadow:0 2px 6px rgba(20,23,27,.15);
+  }
+  #s2 .cards-row{
+    display:flex; gap:24px; padding:24px; border-radius:16px;
+    border:1px solid rgba(255,255,255,.6);
+  }
+  .card{
+    flex:1; background:rgba(255,255,255,.7); border:1px solid rgba(255,255,255,.9);
+    border-radius:10px; padding:36px 34px; display:flex; flex-direction:column; gap:14px;
+  }
+  .card .year{
+    font-family:'DM Mono',monospace; color:var(--muted); font-size:24px;
+    letter-spacing:2.88px; text-transform:uppercase;
+  }
+  .card .label{ font-weight:500; font-size:32px; line-height:1.15; color:var(--ink); }
+  .card .desc{ font-weight:300; font-size:24px; line-height:1.45; color:var(--body); width:400px; }
+
+  /* ================= SLIDE 3 — Cards: Experience range ================= */
+  #s3{ background:#dce4ee; }
+  #s3 .cards-wrap{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+  #s3 .cards-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px; padding:24px;
+    border-radius:16px; border:1px solid rgba(255,255,255,.6); background:rgba(255,255,255,.3);
+  }
+  #s3 .card{ padding:36px 34px; }
+  #s3 .card .label{ font-size:32px; }
+
+  /* ================= SLIDE 4 — Pull quote ================= */
+  #s4{ background:#f1f4f8; }
+  #s4 .outer{ padding-top:140px; }
+  #s4 .header-block{ gap:22px; }
+  #s4 .header-block h2{ font-size:68px; letter-spacing:-1.36px; line-height:1.05; }
+  #s4 .quote-row{ flex:1; display:flex; align-items:flex-start; justify-content:center; gap:44px; }
+  #s4 .quote-bar{ width:2px; align-self:stretch; background:var(--blue); }
+  #s4 .quote{
+    font-family:'Gloock',serif; font-weight:400; font-size:58px; line-height:1.25;
+    letter-spacing:-.58px; color:var(--ink); width:1466px;
+  }
+  #s4 .personas-wrap{ display:flex; flex-direction:column; gap:40px; }
+  #s4 .personas-row{ display:flex; gap:44px; font-weight:300; font-size:28px; line-height:1.4; color:var(--body); }
+  #s4 .personas-row p{ flex:1; }
+  #s4 .rule{ background:var(--line); }
+  #s4 .footer-row{ justify-content:flex-end; }
+  #s4 .footer-row .num{ font-weight:400; }
+
+  /* ================= Shared: Section-opener pattern (slides 5, 20) ================= */
+  .outer-flush{ padding:0 160px; gap:0; }
+  .top-row{
+    height:170px; display:flex; align-items:center; justify-content:space-between;
+    font-family:'DM Mono',monospace; font-size:24px;
+  }
+  .top-row .p-num{ color:var(--blue); letter-spacing:2.88px; text-transform:uppercase; }
+  .top-row .p-date{ color:var(--muted); }
+  .mid{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:48px; }
+  .mid h2{
+    font-family:'Gloock',serif; font-weight:400; font-size:80px; line-height:.98;
+    letter-spacing:-2px; color:var(--ink); margin:0; width:1500px;
+  }
+  .mid h2 .dot{ color:var(--blue); }
+  .mid .sub{ font-weight:300; font-size:34px; line-height:1.4; color:var(--body); width:1100px; }
+  .meta-wrap{ display:flex; flex-direction:column; gap:38px; }
+  .meta-row{ display:flex; gap:40px; }
+  #s5 .meta-row{ padding-bottom:48px; }
+  #s20 .meta-row{ padding-bottom:32px; }
+  .meta-cell{ flex:1; display:flex; flex-direction:column; gap:8px; }
+  .meta-cell .k{
+    font-family:'DM Mono',monospace; color:var(--muted); font-size:24px;
+    letter-spacing:2.88px; text-transform:uppercase;
+  }
+  .meta-cell .v{ font-weight:400; font-size:26px; line-height:1.3; color:var(--ink); }
+  .num-row{ display:flex; justify-content:flex-end; padding-bottom:36px; }
+  .num-row .num{ font-family:'DM Mono',monospace; color:var(--blue); font-size:24px; }
+
+  /* ================= SLIDE 5 — Section opener: Fitsee ================= */
+  #s5{ background:#f1f4f8; }
+
+  /* ================= Shared: Content w/ header+split-body+footer pattern ================= */
+  .chdr{ height:150px; display:flex; align-items:center; padding:0 160px; flex-shrink:0; }
+  .chdr p{ font-family:'DM Mono',monospace; color:var(--muted); font-size:24px; letter-spacing:2.88px; text-transform:uppercase; }
+  .cbody{ flex:1; display:flex; gap:100px; align-items:stretch; padding:0 160px; min-height:0; }
+  .cleft{ width:700px; flex-shrink:0; display:flex; flex-direction:column; gap:44px; justify-content:center; }
+  .cleft h2{ font-family:'Gloock',serif; font-weight:400; line-height:1.04; color:var(--ink); margin:0; font-size:72px; letter-spacing:-1.08px; }
+  .clist{ display:flex; flex-direction:column; gap:30px; width:100%; }
+  .cpair{ display:flex; flex-direction:column; gap:8px; width:100%; }
+  .cpair .k{ font-family:'DM Mono',monospace; color:var(--blue); font-size:24px; letter-spacing:2.88px; text-transform:uppercase; }
+  .cpair .v{ font-weight:300; font-size:27px; line-height:1.5; color:#333a42; }
+  .cright{ flex:1; min-width:0; display:flex; align-items:center; justify-content:center; position:relative; height:100%; }
+  .cfoot{ height:140px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; padding:0 160px; font-family:'DM Mono',monospace; font-size:24px; }
+  .cfoot .name{ color:var(--muted); }
+  .cfoot .num{ color:var(--blue); }
+
+  /* ================= Shared: "List:" pattern ================= */
+  .lbody{ flex:1; display:flex; align-items:center; gap:120px; padding:0 160px; min-height:0; }
+  .lleft{ display:flex; flex-direction:column; gap:32px; width:660px; flex-shrink:0; }
+  .lleft h2{ font-family:'Gloock',serif; font-weight:400; line-height:1; color:var(--ink); margin:0; font-size:76px; letter-spacing:-1.52px; }
+  .lquote{ display:flex; gap:28px; align-items:flex-start; }
+  .lquote .bar{ width:2px; align-self:stretch; background:var(--blue); flex-shrink:0; }
+  .lquote p{ font-weight:300; font-size:28px; line-height:1.45; color:var(--body); }
+  .lright{ flex:1; display:flex; flex-direction:column; gap:34px; justify-content:center; min-width:0; }
+  .lcell{ display:flex; flex-direction:column; gap:22px; width:100%; }
+  .litem{ display:flex; gap:26px; align-items:flex-start; }
+  .litem .idx{ font-family:'DM Mono',monospace; color:var(--blue); font-size:24px; flex-shrink:0; }
+  .ltext{ display:flex; flex-direction:column; gap:8px; flex:1; min-width:0; }
+  .ltext .t1{ font-weight:500; font-size:29px; line-height:1.25; color:var(--ink); }
+  .ltext .t2{ font-weight:300; font-size:25px; line-height:1.45; color:var(--body); }
+
+  /* ================= SLIDE 6 — Content: The problem (photo bg) ================= */
+  #s6{ background:#14171b; }
+  #s6 .outer6{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s6 .bg-photo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  #s6 .chdr, #s6 .cbody, #s6 .cfoot{ position:relative; z-index:1; }
+  #s6 .chdr p{ color:rgba(255,255,255,.7); }
+  #s6 .cleft{ gap:80px; }
+  #s6 .cleft h2{ color:#fff; }
+  #s6 .cpair .v{ color:#fff; }
+  #s6 .cfoot .name{ color:rgba(255,255,255,.6); }
+
+  /* ================= SLIDE 7 — Cards: Personas ================= */
+  #s7{ background:#dce4ee; }
+  #s7 .cards-wrap{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+  #s7 .cards-row{ display:flex; gap:24px; padding:24px; border-radius:16px; background:rgba(255,255,255,.3); border:1px solid rgba(255,255,255,.6); }
+
+  /* ================= SLIDE 8 — Content: Decision 01 ================= */
+  #s8{ background:#f1f4f8; }
+  #s8 .outer8{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s8 .cbody{ height:788px; flex:none; }
+  #s8 .cright img{ max-width:100%; max-height:100%; object-fit:contain; border-radius:8px; }
+
+  /* ================= SLIDE 9 — Content: Decision 02 (tab-switch video) ================= */
+  #s9{ background:#dce4ee; }
+  #s9 .outer9{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s9 .cright{ height:737px; align-self:center; background:#eaeef4; border:1px solid var(--line); border-radius:8px; overflow:hidden; position:relative; }
+  #s9 .video-canvas{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:983px; height:737px; }
+  #s9 .vpane{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .4s ease; }
+  #s9 .vpane.active{ opacity:1; }
+  #s9 .video-tabs{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:24px; width:100%;
+    padding:16px; border-radius:16px; background:rgba(255,255,255,.3); border:1px solid rgba(255,255,255,.6);
+  }
+  #s9 .vtab{
+    height:80px; display:flex; align-items:center; justify-content:center; border-radius:10px;
+    background:rgba(255,255,255,.38); border:1px solid rgba(255,255,255,.9);
+    cursor:pointer; transition:background .3s ease;
+  }
+  #s9 .vtab p{ font-weight:500; font-size:28px; color:var(--body); transition:color .3s ease; }
+  #s9 .vtab.active{ background:#fff; }
+  #s9 .vtab.active p{ color:var(--ink); }
+
+  /* ================= SLIDE 10 — List: Decision 03 ================= */
+  #s10{ background:#f1f4f8; }
+  #s10 .outer10{ position:absolute; inset:0; display:flex; flex-direction:column; }
+
+  /* ================= SLIDE 11 — Content: The solution (video, cover) ================= */
+  #s11{ background:#f1f4f8; }
+  #s11 .outer11{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s11 .cright{ background:#eaeef4; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  #s11 .cright video{ width:100%; height:100%; object-fit:cover; }
+
+  /* ================= SLIDE 12 — Content: Visual direction ================= */
+  #s12{ background:#f1f4f8; overflow:hidden; }
+  #s12 .outer12{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s12 .cleft h2{ font-size:62px; letter-spacing:-.93px; }
+  #s12 .dotlist{ display:flex; flex-direction:column; gap:30px; width:100%; }
+  #s12 .dotitem{ display:flex; gap:24px; align-items:flex-start; }
+  #s12 .dotitem .sq{ width:10px; height:10px; background:var(--blue); flex-shrink:0; margin-top:8px; }
+  #s12 .dotitem p{ font-weight:300; font-size:27px; line-height:1.5; color:#333a42; }
+  #s12 .mirror-hero{ position:absolute; inset:-10.3% -1.54% -22.48% 44.87%; }
+  #s12 .mirror-hero img{ position:absolute; inset:0; width:100%; height:100%; }
+  #s12 .mirror-screen{
+    position:absolute; inset:28.94% 31.6% 16.67% 51.1%; border-radius:18px;
+    border:7.2px solid rgba(255,255,255,.5); box-shadow:0 8.1px 25.2px rgba(0,0,0,.2); overflow:hidden;
+  }
+  #s12 .mirror-screen img{ width:100%; height:100%; object-fit:cover; }
+  #s12 .arrow-path{ position:absolute; inset:49.58% 28.2% 38.56% 67.64%; transform:rotate(180deg); }
+  #s12 .arrow-path img{ width:100%; height:100%; }
+
+  /* ================= SLIDE 13 — List: The pivot ================= */
+  #s13{ background:#f1f4f8; }
+  #s13 .outer13{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s13 .lleft h2{ font-size:64px; letter-spacing:-1.28px; }
+
+  /* ================= Shared: Split-compare glass cards (slides 14, 15) ================= */
+  .split-outer{ position:absolute; inset:0; display:flex; flex-direction:column; gap:44px; padding:90px 160px; }
+  .split-hdr{ display:flex; flex-direction:column; gap:20px; flex-shrink:0; }
+  .split-hdr h2{ font-family:'Gloock',serif; font-weight:400; font-size:70px; line-height:1.04; letter-spacing:-1.4px; color:var(--ink); margin:0; width:1500px; }
+  .split-mid{ flex:1; display:flex; flex-direction:column; justify-content:center; min-height:0; }
+  .split-glass{ display:flex; gap:32px; padding:24px; border-radius:16px; background:rgba(255,255,255,.3); border:1px solid rgba(255,255,255,.6); }
+  .split-card{ flex:1; min-width:0; display:flex; flex-direction:column; gap:24px; padding:28px; border-radius:12px; background:rgba(255,255,255,.7); border:1px solid rgba(255,255,255,.9); }
+  .split-card .k{ font-family:'DM Mono',monospace; color:var(--muted); font-size:24px; letter-spacing:2.88px; text-transform:uppercase; }
+  .split-card .v{ font-weight:500; font-size:32px; line-height:1.2; color:var(--ink); }
+  .split-frame{ flex:1; min-height:0; width:100%; border-radius:8px; border:1px solid var(--line); overflow:hidden; position:relative; background:#eaeef4; }
+  .split-frame img{ position:absolute; display:block; max-width:none; }
+  .split-frame .canvas{ position:absolute; display:block; }
+  .split-frame .canvas img{ position:absolute; display:block; max-width:none; }
+
+  /* ================= SLIDE 14 — Split compare: User context ================= */
+  #s14{ background:#dce4ee; }
+
+  /* ================= SLIDE 15 — Split compare: Design shift ================= */
+  #s15{ background:#dce4ee; }
+  #s15 .split-hdr{ height:205px; justify-content:flex-start; }
+
+  /* ================= SLIDE 16 — Cards: Color system ================= */
+  #s16{ background:#dce4ee; }
+  #s16 .cards-wrap{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+  #s16 .cards-row{ display:flex; gap:24px; padding:24px; border-radius:16px; background:rgba(255,255,255,.3); border:1px solid rgba(255,255,255,.6); }
+  #s16 .card{ padding:30px 34px 36px; min-width:0; }
+  #s16 .card .desc{ width:280px; }
+  #s16 .swatch{ height:30px; width:100%; border-radius:4px; }
+
+  /* ================= Shared: tab-switch framed gallery (slides 17, 31) ================= */
+  .tabswitch-outer{ position:absolute; inset:0; display:flex; flex-direction:column; gap:28px; padding:56px; }
+  .tabs-row{ display:flex; gap:20px; flex-shrink:0; }
+  .tab{
+    flex:1; display:flex; flex-direction:column; gap:8px; padding:26px 30px; border-radius:10px;
+    background:rgba(255,255,255,.38); border:1px solid rgba(255,255,255,.5); cursor:pointer;
+    transition:background .3s ease, border-color .3s ease;
+  }
+  .tab .k{ font-family:'DM Mono',monospace; color:#5e6b7c; font-size:24px; letter-spacing:2.88px; text-transform:uppercase; transition:color .3s ease; }
+  .tab .v{ font-weight:500; font-size:28px; line-height:1.2; color:var(--body); transition:color .3s ease; }
+  .tab.active{ background:rgba(255,255,255,.88); border-color:rgba(255,255,255,.9); }
+  .tab.active .k{ color:var(--blue); }
+  .tab.active .v{ color:var(--ink); }
+  .panel-wrap{ flex:1; position:relative; min-height:0; }
+  .panel{
+    position:absolute; inset:0; display:flex; flex-direction:column; gap:22px; padding:40px 24px;
+    border-radius:14px; background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.7);
+    opacity:0; visibility:hidden; transition:opacity .5s ease;
+  }
+  .panel.active{ opacity:1; visibility:visible; }
+  .img-row{ flex:1; display:flex; align-items:stretch; min-height:0; }
+  .frame{ flex-shrink:0; height:100%; border-radius:32px; border:1px solid var(--line); overflow:hidden; position:relative; }
+  .frame img{ position:absolute; display:block; max-width:none; }
+  .cap-row{ display:flex; gap:34px; align-items:center; flex-shrink:0; }
+  .cap-row h3{ font-family:'Gloock',serif; font-weight:400; font-size:52px; line-height:1.05; letter-spacing:-.78px; color:var(--ink); margin:0; }
+  .notes{ flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; font-size:24px; }
+  .notes .k{ font-family:'DM Mono',monospace; color:var(--muted); letter-spacing:2.88px; text-transform:uppercase; }
+  .notes .v{ font-weight:300; color:var(--body); }
+  .cap-row .num{ font-family:'DM Mono',monospace; color:var(--blue); font-size:24px; flex-shrink:0; }
+
+  /* ================= SLIDE 17 — Framed gallery: Final direction (tab switch) ================= */
+  #s17{ background:#dce4ee; }
+  #s17 .img-row{ gap:83px; padding:0 40px; }
+  #s17 .frame{ border-radius:32px; }
+  #s17 .cap-row{ padding:8px 46px 0; }
+  #s17 .cap-row h3{ width:666px; }
+
+  /* ================= SLIDE 18 — List: Reflection (Fitsee) ================= */
+  #s18{ background:#f1f4f8; }
+  #s18 .outer18{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s18 .lleft h2{ font-size:84px; letter-spacing:-1.68px; line-height:1; }
+
+  /* ================= SLIDE 19 — List: Outcome (Fitsee) ================= */
+  #s19{ background:#f1f4f8; }
+  #s19 .outer19{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s19 .lleft h2{ font-size:84px; letter-spacing:-1.68px; line-height:1; }
+
+  /* ================= SLIDE 20 — Section opener: IngenioRx ================= */
+  #s20{ background:#f1f4f8; }
+  #s20 .hero-img{ position:absolute; left:1077px; top:315px; width:749px; height:529px; filter:drop-shadow(0 22px 49px rgba(0,0,0,.1)); }
+  #s20 .hero-img img{ width:100%; height:100%; object-fit:cover; }
+  #s20 .corner-num{ position:absolute; left:1731px; top:979px; font-family:'DM Mono',monospace; color:var(--blue); font-size:24px; }
+  #s20 .mid h2{ width:902px; }
+  #s20 .mid .sub{ width:841px; }
+
+  /* ================= SLIDE 21 — Cards: Context ================= */
+  #s21{ background:#dce4ee; }
+  #s21 .cards-wrap{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+  #s21 .cards-row{ display:flex; gap:24px; padding:24px; border-radius:16px; background:rgba(255,255,255,.3); border:1px solid rgba(255,255,255,.6); }
+
+  /* ================= Shared: pinch-zoom + pan viewport ================= */
+  .zoom-viewport{ position:relative; width:100%; height:100%; overflow:hidden; cursor:grab; touch-action:none; }
+  .zoom-viewport.grabbing{ cursor:grabbing; }
+  .zoom-image{ position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform; }
+  .zoom-image img{ display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none; }
+  .zoom-badge{
+    position:absolute; right:16px; bottom:16px; z-index:2;
+    font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.5px;
+    color:#fff; background:rgba(20,23,27,.65); backdrop-filter:blur(4px);
+    padding:6px 12px; border-radius:100px;
+    opacity:0; transition:opacity .3s ease; pointer-events:none;
+  }
+  .zoom-badge.show{ opacity:1; }
+  .zoom-hint{
+    position:absolute; left:16px; bottom:16px; z-index:2;
+    font-family:'DM Sans',sans-serif; font-size:13px; color:#fff;
+    background:rgba(20,23,27,.55); backdrop-filter:blur(4px);
+    padding:6px 12px; border-radius:100px;
+    transition:opacity .4s ease;
+  }
+  .zoom-hint.hide{ opacity:0; }
+
+  /* ================= SLIDE 22 — Content: The problem (data) — zoom/pan ================= */
+  #s22{ background:#f1f4f8; }
+  #s22 .outer22{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s22 .cright{ background:#e4e9f0; border-radius:4px; overflow:hidden; }
+  #s22 .zoom-image{ width:800px; height:1401px; }
+
+  /* ================= SLIDE 23 — List: The brief (2-column) ================= */
+  #s23{ background:#f1f4f8; }
+  #s23 .outer23{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s23 .lleft h2{ font-size:84px; letter-spacing:-1.68px; line-height:1; }
+  #s23 .lrow2{ display:flex; gap:60px; width:100%; }
+  #s23 .lrow2 > .lcell{ flex:1; width:auto; min-width:0; }
+
+  /* ================= Shared: full-bleed auto-scroll image (slides 24, 28) ================= */
+  .fb-outer{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  .fb-imgarea{ flex:1; min-height:0; position:relative; width:100%; overflow:hidden; background:#eaeef4; }
+  .fb-imgarea::before, .fb-imgarea::after{
+    content:''; position:absolute; left:0; right:0; height:64px; z-index:2; pointer-events:none;
+  }
+  .fb-imgarea::before{ top:0; background:linear-gradient(#eaeef4, rgba(234,238,244,0)); }
+  .fb-imgarea::after{ bottom:0; background:linear-gradient(rgba(234,238,244,0), #eaeef4); }
+  .fb-image{ position:absolute; will-change:transform; }
+  .fb-image img{ display:block; width:100%; height:100%; object-fit:cover; border-radius:2px; box-shadow:0 20px 60px rgba(20,23,27,.18); }
+  .fb-bottom{
+    position:relative; z-index:3;
+    height:300px; display:flex; align-items:center; gap:80px; padding:0 160px;
+    background:#f1f4f8;
+  }
+  .fb-bottom .head-block{ width:780px; flex-shrink:0; }
+  .fb-bottom .head-block h2{
+    font-family:'Gloock',serif; font-weight:400; font-size:56px; line-height:1.05;
+    letter-spacing:-.84px; color:var(--ink); margin:0;
+  }
+  .fb-bottom .bullets{ flex:1; display:flex; flex-direction:column; gap:18px; }
+  .fb-bottom .bullet{ display:flex; gap:20px; align-items:flex-start; }
+  .fb-bottom .bullet .dot-sq{ width:8px; height:8px; background:var(--blue); flex-shrink:0; margin-top:8px; }
+  .fb-bottom .bullet p{ font-weight:300; font-size:24px; line-height:1.4; color:#333a42; }
+  .fb-bottom .num{ font-family:'DM Mono',monospace; color:var(--blue); font-size:24px; flex-shrink:0; }
+
+  /* ================= SLIDE 24 — Full-bleed: Existing dashboard ================= */
+  #s24{ background:#f1f4f8; }
+  #s24 .fb-image{ left:423px; top:27px; width:1074px; height:4096px; }
+
+  /* ================= Shared: right-column auto-scroll image (slides 25, 26) ================= */
+  .center-scroll-img{ position:absolute; left:50%; transform:translateX(-50%); will-change:transform; }
+  .center-scroll-img img{ display:block; width:100%; height:100%; object-fit:cover; }
+
+  /* ================= SLIDE 25 — Content: Decision 02 (Color system) — right-column scroll ================= */
+  #s25{ background:#f1f4f8; }
+  #s25 .outer25{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s25 .cright{ overflow:hidden; }
+  #s25 .center-scroll-img{ bottom:-1006px; width:776px; height:1744px; }
+
+  /* ================= SLIDE 26 — Content: Decision 01 (Group by purpose) — right-column scroll ================= */
+  #s26{ background:#f1f4f8; }
+  #s26 .outer26{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s26 .cright{ overflow:hidden; }
+  #s26 .center-scroll-img{ top:49px; width:776px; height:1552px; }
+
+  /* ================= SLIDE 27 — List: Decisions 03 & 04 ================= */
+  #s27{ background:#f1f4f8; }
+  #s27 .outer27{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s27 .lleft h2{ font-size:60px; letter-spacing:-1.2px; }
+
+  /* ================= SLIDE 28 — Full-bleed: Redesigned dashboard ================= */
+  #s28{ background:#f1f4f8; }
+  #s28 .fb-image{ left:240px; top:34px; width:1440px; height:2856px; }
+
+  /* ================= SLIDE 29 — Content: Reflection (IngenioRx) — right-column scroll ================= */
+  #s29{ background:#f1f4f8; }
+  #s29 .outer29{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s29 .cright{ background:#eaeef4; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  #s29 .center-scroll-img{ top:0; width:847px; height:4096px; }
+
+  /* ================= SLIDE 30 — List: Shipped and sustained ================= */
+  #s30{ background:#f1f4f8; }
+  #s30 .outer30{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s30 .lleft h2{ font-size:84px; letter-spacing:-1.68px; line-height:1; }
+
+  /* ================= SLIDE 31 — Framed gallery: Other work (3-way tab switch) ================= */
+  #s31{ background:#dce4ee; }
+  #s31 .img-row{ gap:20px; }
+  #s31 .frame{ flex:1; border-radius:8px; background:#eaeef4; border:1px solid var(--line); }
+  #s31 .cap-row{ justify-content:space-between; padding:16px 20px; }
+  #s31 .cap-row h3{ width:820px; }
+
+  /* ================= SLIDE 32 — List: Closing ================= */
+  #s32{ background:#f1f4f8; }
+  #s32 .outer32{ position:absolute; inset:0; display:flex; flex-direction:column; }
+  #s32 .lleft h2{ font-size:84px; letter-spacing:-1.68px; line-height:1; }
+
+  /* ================= Nav chrome ================= */
+  .stage{ cursor:pointer; }
+  #s17 .tab{ cursor:pointer; }
+  .hud{
+    position:fixed; left:0; right:0; bottom:28px; z-index:60;
+    display:flex; align-items:center; justify-content:center; gap:18px;
+    font-family:'DM Mono',monospace; color:rgba(255,255,255,.7); font-size:14px;
+    pointer-events:none;
+  }
+  .hud .count{ letter-spacing:1px; }
+  .hud .dots{ display:flex; gap:8px; }
+  .hud .dots span{
+    width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.3);
+    transition:background .3s, transform .3s;
+  }
+  .hud .dots span.on{ background:#0499ff; transform:scale(1.3); }
+  .arrow-btn{
+    position:fixed; top:50%; transform:translateY(-50%); z-index:60;
+    width:52px; height:52px; border-radius:50%; border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.06); backdrop-filter:blur(6px);
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:background .2s, opacity .2s, transform .2s;
+    opacity:.55;
+  }
+  .arrow-btn:hover{ background:rgba(255,255,255,.16); opacity:1; }
+  .arrow-btn.disabled{ opacity:.15; pointer-events:none; }
+  .arrow-btn.prev{ left:28px; }
+  .arrow-btn.next{ right:28px; }
+  .arrow-btn svg{ width:20px; height:20px; }
+</style>
+</head>
+<body>
+
+<div class="viewport">
+  <div class="stage" id="stage">
+
+    <!-- SLIDE 1 — Title -->
+    <section class="slide active" id="s1">
+      <div class="content-row">
+        <div class="content-col">
+          <div class="accent-line" data-reveal style="--d:.05s"></div>
+          <div class="name-block">
+            <h1 data-reveal style="--d:.12s">Jovan Mladenović</h1>
+            <p class="role" data-reveal style="--d:.2s">Lead Product Designer &amp; Co-Founder</p>
+          </div>
+          <p class="desc" data-reveal style="--d:.28s">15 years designing for high-stakes moments – from enterprise healthcare to augmented reality hardware.</p>
+        </div>
+        <div class="portrait-wrap" data-reveal="scale" style="--d:.15s">
+          <div class="portrait-bg"><img src="/portfolio-deck/deck-assets/ellipse-bg.svg" alt=""></div>
+          <div class="portrait"><img src="/portfolio-deck/deck-assets/ellipse-photo.png" alt="Jovan Mladenović"></div>
+        </div>
+      </div>
+      <div class="footer">
+        <p data-reveal style="--d:.4s">https://jovanmladenovic.com</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 — Cards: Background -->
+    <section class="slide" id="s2">
+      <div class="outer">
+        <div class="header-block">
+          <p class="eyebrow" data-reveal style="--d:.02s">Background</p>
+          <h2 data-reveal style="--d:.1s">From Architecture to Product Design</h2>
+        </div>
+        <div class="cards-wrap">
+          <div class="gradient-line" data-reveal="line-x" style="--d:.2s">
+            <span class="dot" style="left:10.6%"></span>
+            <span class="dot" style="left:30.3%"></span>
+            <span class="dot" style="left:50%"></span>
+            <span class="dot" style="left:69.7%"></span>
+            <span class="dot" style="left:89.4%"></span>
+          </div>
+          <div class="cards-row">
+            <div class="card" data-reveal style="--d:.24s"><p class="year">-2011</p><p class="label">Graphic &amp; Web Design</p></div>
+            <div class="card" data-reveal style="--d:.3s"><p class="year">2012</p><p class="label">Transitioned to UI/UX domain</p></div>
+            <div class="card" data-reveal style="--d:.36s"><p class="year">2017</p><p class="label">UI/UX Lead</p></div>
+            <div class="card" data-reveal style="--d:.42s"><p class="year">2020</p><p class="label">Enterprise Healthcare</p></div>
+            <div class="card" data-reveal style="--d:.48s"><p class="year">2022</p><p class="label">Co-Founder &amp; Lead Designer</p></div>
+          </div>
+        </div>
+        <div class="footer-wrap">
+          <div class="rule" style="background:rgba(255,255,255,.8)"></div>
+          <div class="footer-row">
+            <p class="caption" data-reveal style="--d:.15s">Grew from individual contributor to lead across startups and enterprise organizations.</p>
+            <p class="num" data-reveal style="--d:.2s">02</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 — Cards: Experience range -->
+    <section class="slide" id="s3">
+      <div class="outer">
+        <div class="header-block">
+          <p class="eyebrow" data-reveal style="--d:.02s">Experience range</p>
+          <h2 data-reveal style="--d:.1s">Industries &amp; Platforms</h2>
+        </div>
+        <div class="cards-wrap">
+          <div class="cards-grid">
+            <div class="card" data-reveal style="--d:.2s"><p class="label">HealthTech</p></div>
+            <div class="card" data-reveal style="--d:.24s"><p class="label">FitnessTech</p></div>
+            <div class="card" data-reveal style="--d:.28s"><p class="label">Fintech</p></div>
+            <div class="card" data-reveal style="--d:.32s"><p class="label">HR Tech</p></div>
+            <div class="card" data-reveal style="--d:.36s"><p class="label">Logistics</p></div>
+            <div class="card" data-reveal style="--d:.4s"><p class="label">Consumer Hardware</p></div>
+            <div class="card" data-reveal style="--d:.44s"><p class="label">Automated Retail</p></div>
+            <div class="card" data-reveal style="--d:.48s"><p class="label">Social &amp; Media</p></div>
+          </div>
+        </div>
+        <div class="footer-wrap">
+          <div class="rule" style="background:rgba(255,255,255,.8)"></div>
+          <div class="footer-row">
+            <p class="caption" data-reveal style="--d:.15s">Platforms: Desktop / Mobile / Hardware / Kiosk</p>
+            <p class="num" data-reveal style="--d:.2s">03</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 — Pull quote -->
+    <section class="slide" id="s4">
+      <div class="outer">
+        <div class="header-block">
+          <p class="eyebrow" data-reveal style="--d:.02s">The thread</p>
+          <h2 data-reveal style="--d:.1s">One theme across all my work</h2>
+        </div>
+        <div class="quote-row">
+          <div class="quote-bar" data-reveal="line-y" style="--d:.2s"></div>
+          <p class="quote" data-reveal style="--d:.28s">“Designing for high-stakes moments where the user needs the right information instantly – without friction.”</p>
+        </div>
+        <div class="personas-wrap">
+          <div class="rule"></div>
+          <div class="personas-row">
+            <p data-reveal style="--d:.34s">Patient managing prescriptions</p>
+            <p data-reveal style="--d:.4s">User standing in front of a mirror</p>
+            <p data-reveal style="--d:.46s">Paying customers &amp; staff members</p>
+          </div>
+        </div>
+        <div class="footer-row">
+          <p class="num" data-reveal style="--d:.55s">04</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 — Section opener: Fitsee -->
+    <section class="slide" id="s5">
+      <div class="outer outer-flush">
+        <div class="top-row">
+          <p class="p-num" data-reveal style="--d:.02s">Project 01</p>
+        </div>
+        <div class="rule"></div>
+        <div class="mid">
+          <h2 data-reveal style="--d:.14s">Fitsee – From Fitness Mirror to Office Wellbeing<span class="dot">.</span></h2>
+          <p class="sub" data-reveal style="--d:.24s">Zero to product. No precedent. Every decision invented from scratch.</p>
+        </div>
+        <div class="meta-wrap">
+          <div class="rule"></div>
+          <div class="meta-row">
+            <div class="meta-cell"><p class="k" data-reveal style="--d:.32s">My role</p><p class="v" data-reveal style="--d:.36s">Lead Product Designer &amp; Co-Founder</p></div>
+            <div class="meta-cell"><p class="k" data-reveal style="--d:.36s">Timeline</p><p class="v" data-reveal style="--d:.4s">2022 - 2026</p></div>
+            <div class="meta-cell"><p class="k" data-reveal style="--d:.4s">Platform</p><p class="v" data-reveal style="--d:.44s">Smart Mirror Device - Hardware + Embedded UI</p></div>
+          </div>
+        </div>
+        <div class="num-row"><p class="num" data-reveal style="--d:.5s">05</p></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 — Content: The problem -->
+    <section class="slide" id="s6">
+      <div class="outer6">
+        <img class="bg-photo" src="/portfolio-deck/deck-assets/s06-gym-montage.png" alt="">
+        <div class="chdr"><p data-reveal style="--d:.02s">Fitsee - The problem</p></div>
+        <div class="cbody">
+          <div class="cleft">
+            <h2 data-reveal style="--d:.12s">The Fitness Motivation Problem</h2>
+            <div class="clist">
+              <div class="cpair"><p class="k" data-reveal style="--d:.22s">The insight</p><p class="v" data-reveal style="--d:.26s">Existing fitness apps tell you what to do, and that's it. Nobody shows you what's possible.</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.3s">The concept</p><p class="v" data-reveal style="--d:.34s">Show users a realistic visualization of their future body if they commit to a plan.</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.38s">The challenge</p><p class="v" data-reveal style="--d:.42s">How do you make that feel real, not gimmicky?</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">06</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 — Cards: Personas -->
+    <section class="slide" id="s7">
+      <div class="outer">
+        <div class="header-block">
+          <p class="eyebrow" data-reveal style="--d:.02s">Fitsee - The users</p>
+          <h2 data-reveal style="--d:.1s">Who We Designed For</h2>
+        </div>
+        <div class="cards-wrap">
+          <div class="cards-row">
+            <div class="card" data-reveal style="--d:.2s">
+              <p class="year">Persona 01</p>
+              <p class="label">Marcus (28)</p>
+              <p class="desc">Needs an enjoyable, beginner-friendly way to build fitness confidence at home and progress at his own pace.</p>
+            </div>
+            <div class="card" data-reveal style="--d:.26s">
+              <p class="year">Persona 02</p>
+              <p class="label">Sophia (35)</p>
+              <p class="desc">Needs a personalized and engaging mind-body routine that helps her manage stress and feel calm, balanced, and connected.</p>
+            </div>
+            <div class="card" data-reveal style="--d:.32s">
+              <p class="year">Persona 03</p>
+              <p class="label">Rachel (45)</p>
+              <p class="desc">Needs a flexible, personalized system that helps her maintain a consistent exercise routine despite competing responsibilities.</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-wrap">
+          <div class="rule" style="background:rgba(255,255,255,.8)"></div>
+          <div class="footer-row">
+            <p class="caption" data-reveal style="--d:.15s">Three different users, one shared need: progress that feels achievable, not intimidating.</p>
+            <p class="num" data-reveal style="--d:.2s">07</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 — Content: Decision 01 -->
+    <section class="slide" id="s8">
+      <div class="outer8">
+        <div class="chdr"><p data-reveal style="--d:.02s">Fitsee - Decision 01</p></div>
+        <div class="cbody">
+          <div class="cleft">
+            <h2 data-reveal style="--d:.12s">Why Full-Size?</h2>
+            <div class="clist">
+              <div class="cpair"><p class="k" data-reveal style="--d:.22s">The constraint</p><p class="v" data-reveal style="--d:.26s">Body visualization only works at true human scale.</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.3s">The decision</p><p class="v" data-reveal style="--d:.34s">Insisted on full-size mirror despite cost and complexity.</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.38s">The reasoning</p><p class="v" data-reveal style="--d:.42s">A smaller screen turns the augmented reality into a framed experience, rather than an immersive one.</p></div>
+            </div>
+          </div>
+          <div class="cright">
+            <img data-reveal="scale" style="--d:.2s" src="/portfolio-deck/deck-assets/s08-mirror-fullsize.png" alt="Fitsee full-size mirror concept">
+          </div>
+        </div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">08</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 — Content: Decision 02 (tab-switch video) -->
+    <section class="slide" id="s9">
+      <div class="outer9">
+        <div class="chdr"><p data-reveal style="--d:.02s">Fitsee - Decision 02</p></div>
+        <div class="rule"></div>
+        <div class="cbody">
+          <div class="cleft">
+            <h2 data-reveal style="--d:.12s">Making It Personal</h2>
+            <div class="clist">
+              <div class="cpair"><p class="k" data-reveal style="--d:.22s">The problem</p><p class="v" data-reveal style="--d:.26s">A static image feels like a filter, not motivation.</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.3s">The decision</p><p class="v" data-reveal style="--d:.34s">Avatar mirrors the user's real-time movement.</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.38s">The reasoning</p><p class="v" data-reveal style="--d:.42s">Real-time movement makes it personal and immediate. Turnes it into an emotional hook.</p></div>
+            </div>
+            <div class="video-tabs" data-reveal style="--d:.46s">
+              <div class="vtab active" data-vtab="static"><p>Static image</p></div>
+              <div class="vtab" data-vtab="ar"><p>AR Avatar</p></div>
+            </div>
+          </div>
+          <div class="cright" data-reveal="scale" style="--d:.2s">
+            <div class="video-canvas">
+              <video class="vpane active" data-vpane="static" muted loop playsinline preload="auto">
+                <source src="/portfolio-deck/deck-assets/s09-static-image-demo.mp4" type="video/mp4">
+              </video>
+              <video class="vpane" data-vpane="ar" muted loop playsinline preload="auto">
+                <source src="/portfolio-deck/deck-assets/s09-ar-avatar-demo.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">09</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 — List: Decision 03 -->
+    <section class="slide" id="s10">
+      <div class="outer10">
+        <div class="chdr"><p data-reveal style="--d:.02s">Fitsee - Decision 03</p></div>
+        <div class="rule"></div>
+        <div class="lbody">
+          <div class="lleft">
+            <h2 data-reveal style="--d:.12s">No Touch. No Voice. No Audio.</h2>
+            <div class="lquote" data-reveal style="--d:.22s">
+              <div class="bar"></div>
+              <p>No actual precedent existed. We had to invent the solution.</p>
+            </div>
+          </div>
+          <div class="lright">
+            <div class="lcell" data-reveal style="--d:.3s"><div class="rule"></div><div class="litem"><p class="idx">01</p><div class="ltext"><p class="t1">No touchscreen</p><p class="t2">User stands 1.2m away to get the full view</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.36s"><div class="rule"></div><div class="litem"><p class="idx">02</p><div class="ltext"><p class="t1">No voice</p><p class="t2">Privacy in a personal body-image context</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.42s"><div class="rule"></div><div class="litem"><p class="idx">03</p><div class="ltext"><p class="t1">No audio</p><p class="t2">Same privacy concern</p></div></div></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">10</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 — Content: The solution (video) -->
+    <section class="slide" id="s11">
+      <div class="outer11">
+        <div class="chdr"><p data-reveal style="--d:.02s">Fitsee - The solution</p></div>
+        <div class="rule"></div>
+        <div class="cbody">
+          <div class="cleft">
+            <h2 data-reveal style="--d:.12s">Hand Gestures as the Interaction Model</h2>
+            <div class="clist">
+              <div class="cpair"><p class="k" data-reveal style="--d:.22s">Process</p><p class="v" data-reveal style="--d:.26s">Research - Exploration - Prototyping - Testing</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.3s">The outcome</p><p class="v" data-reveal style="--d:.34s">When it worked, it felt like magic. Users understood it intuitively without any instruction.</p></div>
+            </div>
+          </div>
+          <div class="cright" data-reveal="scale" style="--d:.2s">
+            <video muted loop playsinline preload="auto">
+              <source src="/portfolio-deck/deck-assets/s11-gesture-demo.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">11</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 — Content: Visual direction -->
+    <section class="slide" id="s12">
+      <div class="outer12">
+        <div class="mirror-hero" data-reveal="scale" style="--d:.15s"><img src="/portfolio-deck/deck-assets/s12-mirror-hero.png" alt=""></div>
+        <div class="mirror-screen" data-reveal="scale" style="--d:.25s"><img src="/portfolio-deck/deck-assets/s12-mirror-screen.png" alt=""></div>
+        <div class="arrow-path" data-reveal style="--d:.35s"><img src="/portfolio-deck/deck-assets/s12-arrow-path.svg" alt=""></div>
+        <div class="chdr"><p data-reveal style="--d:.02s">Fitsee - Visual direction</p></div>
+        <div class="cbody">
+          <div class="cleft">
+            <h2 data-reveal style="--d:.1s">The Visual Direction – Dark, Minimal, Sports-Focused</h2>
+            <div class="dotlist">
+              <div class="dotitem" data-reveal style="--d:.2s"><span class="sq"></span><p>Dark background – matches the emotional state of someone committing to fitness</p></div>
+              <div class="dotitem" data-reveal style="--d:.26s"><span class="sq"></span><p>Color accents – used sparingly on important details only</p></div>
+              <div class="dotitem" data-reveal style="--d:.32s"><span class="sq"></span><p>Body avatar as visual centerpiece</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">12</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13 — List: The pivot -->
+    <section class="slide" id="s13">
+      <div class="outer13">
+        <div class="chdr"><p data-reveal style="--d:.02s">Fitsee - The pivot</p></div>
+        <div class="rule"></div>
+        <div class="lbody">
+          <div class="lleft">
+            <h2 data-reveal style="--d:.12s">From B2C to B2B – A Strategic Read of the Market</h2>
+            <div class="lquote" data-reveal style="--d:.22s">
+              <div class="bar"></div>
+              <p>This wasn't a design failure. It was a strategic decision, and the design had to follow.</p>
+            </div>
+          </div>
+          <div class="lright">
+            <div class="lcell" data-reveal style="--d:.3s"><div class="rule"></div><div class="litem"><p class="idx">01</p><div class="ltext"><p class="t1">B2C fitness market too crowded</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.36s"><div class="rule"></div><div class="litem"><p class="idx">02</p><div class="ltext"><p class="t1">Office environment = multi-user, better economics</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.42s"><div class="rule"></div><div class="litem"><p class="idx">03</p><div class="ltext"><p class="t1">Government health prevention programs &gt; funding pathway</p></div></div></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">13</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14 — Split compare: User context -->
+    <section class="slide" id="s14">
+      <div class="split-outer">
+        <div class="split-hdr">
+          <p class="eyebrow" data-reveal style="--d:.02s">Luméa - User context</p>
+          <h2 data-reveal style="--d:.1s">A Completely Different User Relationship</h2>
+        </div>
+        <div class="split-mid">
+          <div class="split-glass">
+            <div class="split-card" data-reveal style="--d:.2s">
+              <p class="k">Fitness Mirror user</p>
+              <p class="v">Deliberate opt-in, motivated</p>
+            </div>
+            <div class="split-card" data-reveal style="--d:.26s">
+              <p class="k">Luméa user</p>
+              <p class="v">Passing by, possibly reluctant</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-wrap">
+          <div class="rule" style="background:rgba(255,255,255,.8)"></div>
+          <div class="footer-row">
+            <p class="caption" data-reveal style="--d:.15s">"Would someone who has never thought about wellness at work feel comfortable stopping here for 5 minutes?"</p>
+            <p class="num" data-reveal style="--d:.2s">14</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15 — Split compare: Design shift -->
+    <section class="slide" id="s15">
+      <div class="split-outer">
+        <div class="split-hdr">
+          <p class="eyebrow" data-reveal style="--d:.02s">Luméa - The design shift</p>
+          <h2 data-reveal style="--d:.1s">Same Product Category. Completely Different Design Language.</h2>
+        </div>
+        <div class="split-mid">
+          <div class="split-glass" style="flex:1;">
+            <div class="split-card" data-reveal style="--d:.2s">
+              <p class="k">Fitness Mirror</p>
+              <p class="v">Dark, minimal, serious</p>
+              <div class="split-frame"><img src="/portfolio-deck/deck-assets/s15-fitsee-mirror-room.png" style="height:149.76%; left:-20.59%; top:-19.41%; width:126.95%;" alt="Fitsee mirror in a room"></div>
+            </div>
+            <div class="split-card" data-reveal style="--d:.26s">
+              <p class="k">Luméa</p>
+              <p class="v">Warm, illustrated, approachable</p>
+              <div class="split-frame"><div class="canvas" style="left:-185px; top:-21px; width:888px; height:500px;"><img src="/portfolio-deck/deck-assets/s15-lumea-product.png" style="height:89.6%; left:10.29%; top:0; width:89.71%;" alt="Luméa product"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16 — Cards: Color system -->
+    <section class="slide" id="s16">
+      <div class="outer">
+        <div class="header-block">
+          <p class="eyebrow" data-reveal style="--d:.02s">Luméa - Color system</p>
+          <h2 data-reveal style="--d:.1s">Color as Emotional Signaling</h2>
+        </div>
+        <div class="cards-wrap">
+          <div class="cards-row">
+            <div class="card" data-reveal style="--d:.2s"><div class="swatch" style="background:#e8d977"></div><p class="label">Yellow</p><p class="desc">Energy &amp; Physical Activation</p></div>
+            <div class="card" data-reveal style="--d:.26s"><div class="swatch" style="background:#8bb29e"></div><p class="label">Green</p><p class="desc">Breathing &amp; Calm</p></div>
+            <div class="card" data-reveal style="--d:.32s"><div class="swatch" style="background:#90b8ea"></div><p class="label">Blue</p><p class="desc">Mental Focus &amp; Clarity</p></div>
+            <div class="card" data-reveal style="--d:.38s"><div class="swatch" style="background:#eab090"></div><p class="label">Orange</p><p class="desc">Action Steps &amp; Decisions</p></div>
+          </div>
+        </div>
+        <div class="footer-wrap">
+          <div class="rule" style="background:rgba(255,255,255,.8)"></div>
+          <div class="footer-row">
+            <p class="caption" data-reveal style="--d:.15s">"Color signals the emotional tone before the user reads a single word."</p>
+            <p class="num" data-reveal style="--d:.2s">16</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17 — Framed gallery: Final direction (tab switch) -->
+    <section class="slide" id="s17">
+      <div class="tabswitch-outer">
+        <div class="tabs-row">
+          <div class="tab active" data-tab="a" data-reveal style="--d:.02s">
+            <p class="k">Design direction</p>
+            <p class="v">Final UI screens</p>
+          </div>
+          <div class="tab" data-tab="b" data-reveal style="--d:.06s">
+            <p class="k">Hardware device</p>
+            <p class="v">UI + Smart mirror</p>
+          </div>
+        </div>
+        <div class="panel-wrap">
+          <div class="panel active" data-panel="a">
+            <div class="img-row">
+              <div class="frame" style="width:358px; --d:.1s" data-reveal="scale"><img src="/portfolio-deck/deck-assets/s17a-screen1.png" style="inset:0;width:100%;height:100%;object-fit:cover;" alt=""></div>
+              <div class="frame" style="width:358px; --d:.16s" data-reveal="scale"><img src="/portfolio-deck/deck-assets/s17a-screen2.png" style="inset:0;width:100%;height:100%;object-fit:cover;" alt=""></div>
+              <div class="frame" style="width:358px; --d:.22s" data-reveal="scale"><img src="/portfolio-deck/deck-assets/s17a-screen3.png" style="inset:0;width:100%;height:100%;object-fit:cover;" alt=""></div>
+              <div class="frame" style="width:358px; --d:.28s" data-reveal="scale"><img src="/portfolio-deck/deck-assets/s17a-screen4.png" style="inset:0;width:100%;height:100%;object-fit:cover;" alt=""></div>
+            </div>
+            <div class="cap-row">
+              <h3 data-reveal style="--d:.34s">The Final Design Direction</h3>
+              <div class="notes" data-reveal style="--d:.38s"><p class="k">Callouts</p><p class="v">Illustrated characters · Organic shapes · Large readable typography · Warm palette</p></div>
+              <p class="num" data-reveal style="--d:.42s">17</p>
+            </div>
+          </div>
+          <div class="panel" data-panel="b">
+            <div class="img-row">
+              <div class="frame" style="width:817px; --d:.1s" data-reveal="scale"><img src="/portfolio-deck/deck-assets/s17b-device1.png" style="height:100%; left:0.04%; top:-0.07%; width:138.36%;" alt=""></div>
+              <div class="frame" style="width:817px; --d:.18s" data-reveal="scale"><img src="/portfolio-deck/deck-assets/s17b-device2.png" style="height:131.2%; left:-76.77%; top:-8.48%; width:181.52%;" alt=""></div>
+            </div>
+            <div class="cap-row">
+              <h3 data-reveal style="--d:.28s">The Final Design Direction</h3>
+              <div class="notes" data-reveal style="--d:.32s"><p class="k">Callouts</p><p class="v">Illustrated characters · Organic shapes · Large readable typography · Warm palette</p></div>
+              <p class="num" data-reveal style="--d:.36s">17</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18 — List: Reflection (Fitsee) -->
+    <section class="slide" id="s18">
+      <div class="outer18">
+        <div class="chdr"><p data-reveal style="--d:.02s">Fitsee - Reflection</p></div>
+        <div class="rule"></div>
+        <div class="lbody">
+          <div class="lleft">
+            <h2 data-reveal style="--d:.12s">What I'd Do Differently</h2>
+          </div>
+          <div class="lright">
+            <div class="lcell" data-reveal style="--d:.24s"><div class="rule"></div><div class="litem"><p class="idx">01</p><div class="ltext"><p class="t1">Flows too long</p><p class="t2">Real office context revealed sessions needed to be 2-3x shorter. Start with minimum viable intervention next time.</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.3s"><div class="rule"></div><div class="litem"><p class="idx">02</p><div class="ltext"><p class="t1">No real location testing</p><p class="t2">Controlled tests didn't surface the lighting and camera issues early enough. Get into the real environment faster.</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.36s"><div class="rule"></div><div class="litem"><p class="idx">03</p><div class="ltext"><p class="t1">No PM</p><p class="t2">Managing design, product, team and communication simultaneously hurt momentum. Even small startups need someone owning the process.</p></div></div></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">18</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 19 — List: Outcome (Fitsee) -->
+    <section class="slide" id="s19">
+      <div class="outer19">
+        <div class="chdr"><p data-reveal style="--d:.02s">Fitsee - Outcome</p></div>
+        <div class="rule"></div>
+        <div class="lbody">
+          <div class="lleft">
+            <h2 data-reveal style="--d:.12s">Where It Stands</h2>
+            <div class="lquote" data-reveal style="--d:.22s"><div class="bar"></div><p>Building from zero with no precedent taught me how to make innovative interactions feel intuitive - which applies directly to introducing AI-assisted features into an existing product like the Hub.</p></div>
+          </div>
+          <div class="lright">
+            <div class="lcell" data-reveal style="--d:.3s"><div class="rule"></div><div class="litem"><p class="idx">01</p><div class="ltext"><p class="t1">3 working prototypes completed</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.36s"><div class="rule"></div><div class="litem"><p class="idx">02</p><div class="ltext"><p class="t1">Went into B2B pilot phase</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.42s"><div class="rule"></div><div class="litem"><p class="idx">03</p><div class="ltext"><p class="t1">Lot of experience gained through demos, testing, team organization, product shift &amp; project guidance</p></div></div></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">19</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 20 — Section opener: IngenioRx -->
+    <section class="slide" id="s20">
+      <div class="hero-img" data-reveal="scale" style="--d:.15s"><img src="/portfolio-deck/deck-assets/s20-ingeniorx-hero.png" alt="IngenioRx dashboard on laptop and phone"></div>
+      <div class="outer outer-flush">
+        <div class="top-row">
+          <p class="p-num" data-reveal style="--d:.02s">Project 02</p>
+          <p class="p-date" data-reveal style="--d:.05s">July 2020 - January 2022</p>
+        </div>
+        <div class="rule"></div>
+        <div class="mid">
+          <h2 data-reveal style="--d:.14s">IngenioRx – Redesigning a Healthcare Dashboard at Enterprise Scale<span class="dot">.</span></h2>
+          <p class="sub" data-reveal style="--d:.24s">90+ design tasks. Regulated healthcare. Three timezones. One dashboard that needed to work for everyone.</p>
+        </div>
+        <div class="meta-wrap">
+          <div class="rule"></div>
+          <div class="meta-row">
+            <div class="meta-cell"><p class="k" data-reveal style="--d:.32s">My role</p><p class="v" data-reveal style="--d:.36s">Lead Product Designer</p></div>
+            <div class="meta-cell"><p class="k" data-reveal style="--d:.36s">Timeline</p><p class="v" data-reveal style="--d:.4s">July 2020 - January 2022</p></div>
+            <div class="meta-cell"><p class="k" data-reveal style="--d:.4s">Platform</p><p class="v" data-reveal style="--d:.44s">Desktop &amp; Mobile Web</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="corner-num" data-reveal style="--d:.5s">20</p>
+    </section>
+
+    <!-- SLIDE 21 — Cards: Context -->
+    <section class="slide" id="s21">
+      <div class="outer">
+        <div class="header-block">
+          <p class="eyebrow" data-reveal style="--d:.02s">IngenioRx - Context</p>
+          <h2 data-reveal style="--d:.1s">Working at Enterprise Scale</h2>
+        </div>
+        <div class="cards-wrap">
+          <div class="cards-row">
+            <div class="card" data-reveal style="--d:.2s"><p class="year">US</p><p class="label">US DPMs</p><p class="desc">Feature briefs and requirements</p></div>
+            <div class="card" data-reveal style="--d:.26s"><p class="year">EU</p><p class="label">Design team EU</p><p class="desc">6 designers, Serbia + UK</p></div>
+            <div class="card" data-reveal style="--d:.32s"><p class="year">India</p><p class="label">Dev team India</p><p class="desc">Mobile and desktop execution</p></div>
+          </div>
+        </div>
+        <div class="footer-wrap">
+          <div class="rule" style="background:rgba(255,255,255,.8)"></div>
+          <div class="footer-row">
+            <p class="caption" data-reveal style="--d:.15s">"Cross-timezone, regulated, high-stakes – and high volume."</p>
+            <p class="num" data-reveal style="--d:.2s">21</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 22 — Content: The problem (data) — zoom/pan -->
+    <section class="slide" id="s22">
+      <div class="outer22">
+        <div class="chdr"><p data-reveal style="--d:.02s">IngenioRx - The problem</p></div>
+        <div class="rule"></div>
+        <div class="cbody">
+          <div class="cleft">
+            <h2 data-reveal style="--d:.12s">We Didn't Just Have Complaints. We Had Data.</h2>
+            <div class="clist">
+              <div class="cpair"><p class="k" data-reveal style="--d:.22s">Key insight</p><p class="v" data-reveal style="--d:.26s">Dashboard = 6,716 visits. Everything below the fold = dramatically lower engagement.</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.3s">What it meant</p><p class="v" data-reveal style="--d:.34s">Users were landing but not finding what they needed.</p></div>
+            </div>
+          </div>
+          <div class="cright" data-reveal="scale" style="--d:.2s">
+            <div class="zoom-viewport" id="zoom22">
+              <div class="zoom-image"><img src="/portfolio-deck/deck-assets/s22-metrics-chart.png" alt="Web feature utilization metrics chart"></div>
+              <p class="zoom-hint">Scroll to pan · pinch or ⌘+scroll to zoom</p>
+              <p class="zoom-badge">100%</p>
+            </div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">22</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 23 — List: The brief -->
+    <section class="slide" id="s23">
+      <div class="outer23">
+        <div class="chdr"><p data-reveal style="--d:.02s">IngenioRx - The brief</p></div>
+        <div class="rule"></div>
+        <div class="lbody">
+          <div class="lleft">
+            <h2 data-reveal style="--d:.12s">6 Requirements from the DPMs</h2>
+          </div>
+          <div class="lright">
+            <div class="lrow2">
+              <div class="lcell" data-reveal style="--d:.2s"><div class="rule"></div><div class="litem"><p class="idx">01</p><div class="ltext"><p class="t1">Dashboard too long</p></div></div></div>
+              <div class="lcell" data-reveal style="--d:.24s"><div class="rule"></div><div class="litem"><p class="idx">02</p><div class="ltext"><p class="t1">Features below fold getting ignored</p></div></div></div>
+            </div>
+            <div class="lrow2">
+              <div class="lcell" data-reveal style="--d:.28s"><div class="rule"></div><div class="litem"><p class="idx">03</p><div class="ltext"><p class="t1">UI too flat and indistinctive</p></div></div></div>
+              <div class="lcell" data-reveal style="--d:.32s"><div class="rule"></div><div class="litem"><p class="idx">04</p><div class="ltext"><p class="t1">Too many inconsistent layout patterns</p></div></div></div>
+            </div>
+            <div class="lrow2">
+              <div class="lcell" data-reveal style="--d:.36s"><div class="rule"></div><div class="litem"><p class="idx">05</p><div class="ltext"><p class="t1">Move toward a more digital experience</p></div></div></div>
+              <div class="lcell" data-reveal style="--d:.4s"><div class="rule"></div><div class="litem"><p class="idx">06</p><div class="ltext"><p class="t1">Build a scalable base for future features</p></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">23</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 24 — Full-bleed: Existing dashboard — auto-scroll -->
+    <section class="slide" id="s24">
+      <div class="fb-outer">
+        <div class="fb-imgarea">
+          <div class="fb-image"><img src="/portfolio-deck/deck-assets/dashboard-scroll.png" alt="Existing IngenioRx dashboard, full page"></div>
+        </div>
+        <div class="rule"></div>
+        <div class="fb-bottom">
+          <div class="head-block">
+            <h2 data-reveal style="--d:.05s">The Existing Dashboard</h2>
+          </div>
+          <div class="bullets">
+            <div class="bullet"><span class="dot-sq" data-reveal style="--d:.15s"></span><p data-reveal style="--d:.15s">Everything had the same visual weight</p></div>
+            <div class="bullet"><span class="dot-sq" data-reveal style="--d:.2s"></span><p data-reveal style="--d:.2s">Requires scrolling to find urgent info</p></div>
+            <div class="bullet"><span class="dot-sq" data-reveal style="--d:.25s"></span><p data-reveal style="--d:.25s">Some points missing value at a glance</p></div>
+          </div>
+          <p class="num" data-reveal style="--d:.3s">24</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 25 — Content: Decision 01 — right-column scroll -->
+    <section class="slide" id="s25">
+      <div class="outer25">
+        <div class="chdr"><p data-reveal style="--d:.02s">IngenioRx - Decision 01</p></div>
+        <div class="rule"></div>
+        <div class="cbody">
+          <div class="cleft">
+            <h2 data-reveal style="--d:.12s">A Color System That Respects the Brand</h2>
+            <div class="clist">
+              <div class="cpair"><p class="k" data-reveal style="--d:.22s">The constraint</p><p class="v" data-reveal style="--d:.26s">Can't introduce new colors – brand guidelines.</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.3s">The solution</p><p class="v" data-reveal style="--d:.34s">Derive lighter tones from existing brand colors using opacity reduction.</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.38s">Key point</p><p class="v" data-reveal style="--d:.42s">Additional layer of information delivered intuitively.</p></div>
+            </div>
+          </div>
+          <div class="cright">
+            <div class="center-scroll-img"><img src="/portfolio-deck/deck-assets/s25-color-derivation.png" alt="IngenioRx color derivation system"></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">25</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 26 — Content: Decision 01 (Group by purpose) — right-column scroll -->
+    <section class="slide" id="s26">
+      <div class="outer26">
+        <div class="chdr"><p data-reveal style="--d:.02s">IngenioRx - Decision 02</p></div>
+        <div class="rule"></div>
+        <div class="cbody">
+          <div class="cleft">
+            <h2 data-reveal style="--d:.12s">Group by Purpose, Not by Feature</h2>
+            <div class="clist">
+              <div class="cpair"><p class="k" data-reveal style="--d:.22s">The insight</p><p class="v" data-reveal style="--d:.26s">Patients need to know instantly – what am I looking at right now? I see information.</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.3s">The decision</p><p class="v" data-reveal style="--d:.34s">Reorganize into purposeful widget clusters.</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.38s">The detail</p><p class="v" data-reveal style="--d:.42s">Widgets are state-aware – content and color adapt to the user's actual situation.</p></div>
+            </div>
+          </div>
+          <div class="cright">
+            <div class="center-scroll-img"><img src="/portfolio-deck/deck-assets/s26-widgets-design.png" alt="IngenioRx widgets design"></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">26</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 27 — List: Decisions 03 & 04 -->
+    <section class="slide" id="s27">
+      <div class="outer27">
+        <div class="chdr"><p data-reveal style="--d:.02s">IngenioRx - Decisions 03 &amp; 04</p></div>
+        <div class="rule"></div>
+        <div class="lbody">
+          <div class="lleft">
+            <h2 data-reveal style="--d:.12s">Information Without Extra Clicks + A Home for What's Next</h2>
+          </div>
+          <div class="lright">
+            <div class="lcell" data-reveal style="--d:.24s"><div class="rule"></div><div class="litem"><p class="idx">01</p><div class="ltext"><p class="t1">Decision 3: Surface critical data directly in widgets – no navigation needed</p><p class="t2">Why: In healthcare, friction has real consequences</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.3s"><div class="rule"></div><div class="litem"><p class="idx">02</p><div class="ltext"><p class="t1">Decision 4: Dedicated advertising banner for new features</p><p class="t2">Why: Dashboard becomes a launchpad, not just a summary</p></div></div></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">27</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 28 — Full-bleed: Redesigned dashboard — auto-scroll -->
+    <section class="slide" id="s28">
+      <div class="fb-outer">
+        <div class="fb-imgarea">
+          <div class="fb-image"><img src="/portfolio-deck/deck-assets/s28-redesigned-dashboard.png" alt="Redesigned IngenioRx dashboard, full page"></div>
+        </div>
+        <div class="rule"></div>
+        <div class="fb-bottom">
+          <div class="head-block">
+            <h2 data-reveal style="--d:.05s">The Redesigned Dashboard</h2>
+          </div>
+          <div class="bullets">
+            <div class="bullet"><span class="dot-sq" data-reveal style="--d:.15s"></span><p data-reveal style="--d:.15s">Color-coded widgets for instant recognition</p></div>
+            <div class="bullet"><span class="dot-sq" data-reveal style="--d:.2s"></span><p data-reveal style="--d:.2s">Critical info visible without scrolling</p></div>
+            <div class="bullet"><span class="dot-sq" data-reveal style="--d:.25s"></span><p data-reveal style="--d:.25s">Scalable layout system for future features</p></div>
+          </div>
+          <p class="num" data-reveal style="--d:.3s">28</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 29 — Content: Reflection (IngenioRx) — right-column scroll -->
+    <section class="slide" id="s29">
+      <div class="outer29">
+        <div class="chdr"><p data-reveal style="--d:.02s">IngenioRx - Reflection</p></div>
+        <div class="rule"></div>
+        <div class="cbody">
+          <div class="cleft">
+            <h2 data-reveal style="--d:.12s">What I'd Do Differently</h2>
+            <div class="clist">
+              <div class="cpair"><p class="k" data-reveal style="--d:.22s">The honest reflection</p><p class="v" data-reveal style="--d:.26s">Initial widget layouts were clean and focused. As stakeholder approval came in, additional content requirements emerged from sales and product that weren't scoped initially. Time pressure meant we couldn't redesign the structure.</p></div>
+              <div class="cpair"><p class="k" data-reveal style="--d:.3s">The lesson</p><p class="v" data-reveal style="--d:.34s">In enterprise, getting explicit sign-off on full content requirements before committing to a layout system is critical. Concept approval and scope approval are two separate conversations.</p></div>
+            </div>
+          </div>
+          <div class="cright">
+            <div class="center-scroll-img"><img src="/portfolio-deck/deck-assets/s29-card-variations.png" alt="IngenioRx dashboard card variations"></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">29</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 30 — List: Shipped and sustained -->
+    <section class="slide" id="s30">
+      <div class="outer30">
+        <div class="chdr"><p data-reveal style="--d:.02s">IngenioRx - Outcome</p></div>
+        <div class="rule"></div>
+        <div class="lbody">
+          <div class="lleft">
+            <h2 data-reveal style="--d:.12s">Shipped and Sustained</h2>
+            <div class="lquote" data-reveal style="--d:.22s"><div class="bar"></div><p>Designing for patients managing complex healthcare information taught me that professional users need clarity and speed above everything else - which is exactly what web professionals expect from the Hub.</p></div>
+          </div>
+          <div class="lright">
+            <div class="lcell" data-reveal style="--d:.3s"><div class="rule"></div><div class="litem"><p class="idx">01</p><div class="ltext"><p class="t1">Shipped to production: January 15, 2021</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.36s"><div class="rule"></div><div class="litem"><p class="idx">02</p><div class="ltext"><p class="t1">Live for 2 years</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.42s"><div class="rule"></div><div class="litem"><p class="idx">03</p><div class="ltext"><p class="t1">Served a large US member base</p></div></div></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">30</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 31 — Framed gallery: Other work (3-way tab switch) -->
+    <section class="slide" id="s31">
+      <div class="tabswitch-outer">
+        <div class="tabs-row">
+          <div class="tab active" data-tab="a" data-reveal style="--d:.02s">
+            <p class="k">Project</p>
+            <p class="v">Tempest - Staff scheduling service</p>
+          </div>
+          <div class="tab" data-tab="b" data-reveal style="--d:.06s">
+            <p class="k">Project</p>
+            <p class="v">Rug Doctor - Automated Retail</p>
+          </div>
+          <div class="tab" data-tab="c" data-reveal style="--d:.1s">
+            <p class="k">Project</p>
+            <p class="v">Wealth Impact Insights</p>
+          </div>
+        </div>
+        <div class="panel-wrap">
+          <div class="panel active" data-panel="a">
+            <div class="img-row">
+              <div class="frame" data-reveal="scale" style="--d:.1s"><img src="/portfolio-deck/deck-assets/s31a-tempest.png" style="left:-1px; top:-1px; width:573.33px; height:3547.371px;" alt="Tempest staff scheduling app screens"></div>
+              <div class="frame" data-reveal="scale" style="--d:.16s"><img src="/portfolio-deck/deck-assets/s31a-tempest.png" style="left:-1px; top:-1117.69px; width:573.33px; height:3547.371px;" alt="Tempest staff scheduling app screens"></div>
+              <div class="frame" data-reveal="scale" style="--d:.22s"><img src="/portfolio-deck/deck-assets/s31a-tempest.png" style="left:-0.67px; top:-2260px; width:573.33px; height:3547.371px;" alt="Tempest staff scheduling app screens"></div>
+            </div>
+            <div class="cap-row">
+              <h3 data-reveal style="--d:.28s">A Taste of Other Work</h3>
+              <p class="num" data-reveal style="--d:.32s">31</p>
+            </div>
+          </div>
+          <div class="panel" data-panel="b">
+            <div class="img-row">
+              <div class="frame" data-reveal="scale" style="--d:.1s"><img src="/portfolio-deck/deck-assets/s31b-rugdoctor.png" style="left:50%; top:-24px; width:573.33px; height:4397.677px; transform:translateX(-50%);" alt="Rug Doctor admin and kiosk screens"></div>
+              <div class="frame" data-reveal="scale" style="--d:.16s"><img src="/portfolio-deck/deck-assets/s31b-rugdoctor.png" style="left:calc(50% - 0.34px); top:-1772px; width:573.33px; height:4397.677px; transform:translateX(-50%);" alt="Rug Doctor admin and kiosk screens"></div>
+              <div class="frame" data-reveal="scale" style="--d:.22s"><img src="/portfolio-deck/deck-assets/s31b-rugdoctor.png" style="left:calc(50% + 0.33px); top:-3143px; width:573.33px; height:4397.677px; transform:translateX(-50%);" alt="Rug Doctor admin and kiosk screens"></div>
+            </div>
+            <div class="cap-row">
+              <h3 data-reveal style="--d:.28s">A Taste of Other Work</h3>
+              <p class="num" data-reveal style="--d:.32s">31</p>
+            </div>
+          </div>
+          <div class="panel" data-panel="c">
+            <div class="img-row">
+              <div class="frame" data-reveal="scale" style="--d:.1s"><img src="/portfolio-deck/deck-assets/s31c-wii-aggregator.png" style="left:50%; top:calc(50% + 436.94px); width:573.33px; height:1531.872px; transform:translate(-50%,-50%);" alt="Wealth Impact Insights aggregator screens"></div>
+              <div class="frame" data-reveal="scale" style="--d:.16s"><img src="/portfolio-deck/deck-assets/s31c-wii-aggregator.png" style="left:calc(50% - 0.34px); top:calc(50% - 209.06px); width:573.33px; height:1531.872px; transform:translate(-50%,-50%);" alt="Wealth Impact Insights aggregator screens"></div>
+              <div class="frame" data-reveal="scale" style="--d:.22s"><img src="/portfolio-deck/deck-assets/s31c-wii-customer.png" style="left:calc(50% + 0.33px); top:calc(50% + 443.04px); width:573.33px; height:1604.071px; transform:translate(-50%,-50%);" alt="Wealth Impact Insights customer screens"></div>
+            </div>
+            <div class="cap-row">
+              <h3 data-reveal style="--d:.28s">A Taste of Other Work</h3>
+              <p class="num" data-reveal style="--d:.32s">31</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 32 — List: Closing -->
+    <section class="slide" id="s32">
+      <div class="outer32">
+        <div class="chdr"><p data-reveal style="--d:.02s">Closing</p></div>
+        <div class="rule"></div>
+        <div class="lbody">
+          <div class="lleft">
+            <h2 data-reveal style="--d:.12s">Why This Role, Why This Team</h2>
+            <div class="lquote" data-reveal style="--d:.22s"><div class="bar"></div><p>I'd love to bring what I've built into something that reaches millions of people.</p></div>
+          </div>
+          <div class="lright">
+            <div class="lcell" data-reveal style="--d:.3s"><div class="rule"></div><div class="litem"><p class="idx">01</p><div class="ltext"><p class="t1">Ready to bring startup and past learnings, as well as innovation, into a large collaborative team</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.36s"><div class="rule"></div><div class="litem"><p class="idx">02</p><div class="ltext"><p class="t1">The Hub serves web professionals – a demanding, knowledgeable audience I find motivating</p></div></div></div>
+            <div class="lcell" data-reveal style="--d:.42s"><div class="rule"></div><div class="litem"><p class="idx">03</p><div class="ltext"><p class="t1">GoDaddy's scale and AI direction aligns with where I want to further develop and expand</p></div></div></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="cfoot">
+          <p class="name" data-reveal style="--d:.1s">Jovan Mladenović</p>
+          <p class="num" data-reveal style="--d:.15s">32</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<button class="arrow-btn prev" id="btnPrev" aria-label="Previous slide">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<button class="arrow-btn next" id="btnNext" aria-label="Next slide">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</button>
+
+<div class="hud">
+  <span class="count" id="count">01 / 06</span>
+  <span class="dots" id="dots"></span>
+</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+  let stageScale = 1;
+
+  const dotsWrap = document.getElementById('dots');
+  slides.forEach((_, i) => {
+    const d = document.createElement('span');
+    if (i === 0) d.classList.add('on');
+    dotsWrap.appendChild(d);
+  });
+  const dotEls = Array.from(dotsWrap.children);
+  const countEl = document.getElementById('count');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+
+  function pad(n){ return String(n + 1).padStart(2, '0'); }
+
+  function playReveal(slide){
+    const els = slide.querySelectorAll('[data-reveal]');
+    els.forEach(el => el.classList.remove('reveal-in'));
+    void slide.offsetWidth;
+    els.forEach(el => el.classList.add('reveal-in'));
+
+    slide.querySelectorAll('video:not(.vpane)').forEach(v => {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    });
+
+    if (slide.id === 's17' || slide.id === 's31') resetTabSwitch(slide.id);
+    if (slide.id === 's9') resetVideoTabs();
+    if (zoomControllers[slide.id]) zoomControllers[slide.id].reset();
+    if (scrollControllers[slide.id]) scrollControllers[slide.id].play();
+  }
+
+  function resetVideoTabs(){
+    const s9 = document.getElementById('s9');
+    if (!s9) return;
+    s9.querySelectorAll('.vtab').forEach(t => t.classList.toggle('active', t.dataset.vtab === 'static'));
+    s9.querySelectorAll('.vpane').forEach(v => {
+      const isActive = v.dataset.vpane === 'static';
+      v.classList.toggle('active', isActive);
+      if (isActive){ v.currentTime = 0; v.play().catch(() => {}); }
+      else { v.pause(); }
+    });
+  }
+
+  function resetTabSwitch(slideId){
+    const root = document.getElementById(slideId);
+    if (!root) return;
+    root.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'a'));
+    root.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.dataset.panel === 'a'));
+  }
+
+  function initTabSwitch(slideId){
+    const root = document.getElementById(slideId);
+    if (!root) return;
+    const tabs = root.querySelectorAll('.tab');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const which = tab.dataset.tab;
+        tabs.forEach(t => t.classList.toggle('active', t === tab));
+        const panel = root.querySelector('.panel[data-panel="' + which + '"]');
+        root.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p === panel));
+        playReveal(panel);
+      });
+    });
+  }
+
+  function updateUI(){
+    countEl.textContent = pad(current) + ' / ' + pad(total - 1);
+    dotEls.forEach((d, i) => d.classList.toggle('on', i === current));
+    btnPrev.classList.toggle('disabled', current === 0);
+    btnNext.classList.toggle('disabled', current === total - 1);
+  }
+
+  function goTo(index){
+    if (index < 0 || index >= total || index === current) return;
+    const prevEl = slides[current];
+    const nextEl = slides[index];
+    nextEl.style.zIndex = 2;
+    prevEl.style.zIndex = 1;
+    nextEl.classList.add('active');
+    playReveal(nextEl);
+    setTimeout(() => {
+      prevEl.classList.remove('active');
+      prevEl.querySelectorAll('video').forEach(v => v.pause());
+      if (scrollControllers[prevEl.id]) scrollControllers[prevEl.id].pause();
+    }, 720);
+    current = index;
+    updateUI();
+  }
+
+  stage.addEventListener('click', (e) => {
+    const rect = stage.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    if (x < rect.width / 2) goTo(current - 1); else goTo(current + 1);
+  });
+  btnPrev.addEventListener('click', (e) => { e.stopPropagation(); goTo(current - 1); });
+  btnNext.addEventListener('click', (e) => { e.stopPropagation(); goTo(current + 1); });
+
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); goTo(current + 1); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); goTo(current - 1); }
+  });
+
+  /* ---------- Slides 17 & 31: tab switch ---------- */
+  initTabSwitch('s17');
+  initTabSwitch('s31');
+
+  /* ---------- Slide 9: video tab switch ---------- */
+  document.querySelectorAll('#s9 .vtab').forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const which = tab.dataset.vtab;
+      document.querySelectorAll('#s9 .vtab').forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('#s9 .vpane').forEach(v => {
+        const isActive = v.dataset.vpane === which;
+        v.classList.toggle('active', isActive);
+        if (isActive){ v.currentTime = 0; v.play().catch(() => {}); }
+        else { v.pause(); }
+      });
+    });
+  });
+
+  /* ---------- Reusable: pinch-zoom + pan viewport ---------- */
+  function makeZoomPan({ viewport, image, baseW, baseH, min = 1, max = 4 }){
+    let scale = 1, tx = 0, ty = 0;
+    let badgeTimer = null;
+    const badge = viewport.querySelector('.zoom-badge');
+    const hint = viewport.querySelector('.zoom-hint');
+
+    function apply(){ image.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`; }
+
+    function clamp(){
+      const vw = viewport.clientWidth, vh = viewport.clientHeight;
+      const iw = baseW * scale, ih = baseH * scale;
+      tx = Math.min(0, Math.max(Math.min(0, vw - iw), tx));
+      ty = Math.min(0, Math.max(Math.min(0, vh - ih), ty));
+    }
+
+    function reset(){
+      scale = 1; tx = 0; ty = 0; apply();
+      hint.classList.remove('hide');
+      badge.classList.remove('show');
+    }
+
+    function flashBadge(){
+      badge.textContent = Math.round(scale * 100) + '%';
+      badge.classList.add('show');
+      clearTimeout(badgeTimer);
+      badgeTimer = setTimeout(() => badge.classList.remove('show'), 900);
+    }
+
+    viewport.addEventListener('click', e => e.stopPropagation());
+
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      hint.classList.add('hide');
+      if (e.ctrlKey){
+        const rect = viewport.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) / stageScale;
+        const my = (e.clientY - rect.top) / stageScale;
+        const ix = (mx - tx) / scale;
+        const iy = (my - ty) / scale;
+        const factor = Math.exp(-e.deltaY * 0.01);
+        scale = Math.min(max, Math.max(min, scale * factor));
+        tx = mx - ix * scale;
+        ty = my - iy * scale;
+        flashBadge();
+      } else {
+        tx -= e.deltaX / stageScale;
+        ty -= e.deltaY / stageScale;
+      }
+      clamp(); apply();
+    }, { passive: false });
+
+    let dragging = false, dsx = 0, dsy = 0, stx = 0, sty = 0;
+    viewport.addEventListener('pointerdown', (e) => {
+      dragging = true; dsx = e.clientX; dsy = e.clientY; stx = tx; sty = ty;
+      viewport.classList.add('grabbing');
+      viewport.setPointerCapture(e.pointerId);
+      hint.classList.add('hide');
+    });
+    viewport.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      tx = stx + (e.clientX - dsx) / stageScale;
+      ty = sty + (e.clientY - dsy) / stageScale;
+      clamp(); apply();
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(evt => {
+      viewport.addEventListener(evt, () => { dragging = false; viewport.classList.remove('grabbing'); });
+    });
+    viewport.addEventListener('dblclick', (e) => { e.stopPropagation(); reset(); });
+
+    return { reset };
+  }
+
+  /* ---------- Reusable: auto-scrolling tall image, wheel-scrubbable ---------- */
+  function makeScrollImage({ frame, image, centered = false }){
+    let y = 0, maxScroll = 0;
+
+    function tpl(val){ return centered ? `translate(-50%, ${val}px)` : `translateY(${val}px)`; }
+    function writeTransform(val){ image.style.transform = tpl(val); }
+
+    function computeMax(){
+      const prev = image.style.transform;
+      image.style.transform = tpl(0);
+      const fr = frame.getBoundingClientRect();
+      const ir = image.getBoundingClientRect();
+      maxScroll = Math.max(0, (ir.bottom - fr.bottom) / stageScale);
+      image.style.transform = prev;
+    }
+
+    function play(){
+      y = 0;
+      computeMax();
+      writeTransform(0);
+    }
+
+    function pause(){}
+
+    frame.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      y = Math.min(0, Math.max(-maxScroll, y - e.deltaY));
+      writeTransform(y);
+    }, { passive: false });
+
+    return { play, pause };
+  }
+
+  const zoomControllers = {
+    s22: makeZoomPan({
+      viewport: document.getElementById('zoom22'),
+      image: document.querySelector('#s22 .zoom-image'),
+      baseW: 800, baseH: 1401,
+    }),
+  };
+
+  const scrollControllers = {
+    s24: makeScrollImage({ frame: document.querySelector('#s24 .fb-imgarea'), image: document.querySelector('#s24 .fb-image') }),
+    s25: makeScrollImage({ frame: document.querySelector('#s25 .cright'), image: document.querySelector('#s25 .center-scroll-img'), centered: true }),
+    s26: makeScrollImage({ frame: document.querySelector('#s26 .cright'), image: document.querySelector('#s26 .center-scroll-img'), centered: true }),
+    s28: makeScrollImage({ frame: document.querySelector('#s28 .fb-imgarea'), image: document.querySelector('#s28 .fb-image') }),
+    s29: makeScrollImage({ frame: document.querySelector('#s29 .cright'), image: document.querySelector('#s29 .center-scroll-img'), centered: true }),
+  };
+
+  function scaleStage(){
+    stageScale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'scale(' + stageScale + ')';
+  }
+  window.addEventListener('resize', scaleStage);
+  scaleStage();
+  updateUI();
+  playReveal(slides[0]);
+</script>
+
+</body>
+</html>
